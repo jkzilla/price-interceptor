@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price Interceptor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>Price Interceptor</h1>
+      <span id="product-count" class="badge">0</span>
+    </div>
+    <p class="subtitle">Prices captured while you browse</p>
+  </header>
+
+  <div id="sync-status" class="sync-status">
+    <span id="sync-indicator" class="sync-dot sync-dot-idle"></span>
+    <span id="sync-text">Checking Supabase…</span>
+  </div>
+
+  <div class="controls">
+    <input
+      type="text"
+      id="search-input"
+      placeholder="Filter products..."
+      autocomplete="off"
+    />
+    <div class="btn-row">
+      <button id="btn-export" class="btn btn-primary" title="Export as CSV">
+        Export CSV
+      </button>
+      <button id="btn-clear" class="btn btn-danger" title="Clear all captured data">
+        Clear All
+      </button>
+    </div>
+    <div class="sort-row">
+      <label for="sort-select">Sort:</label>
+      <select id="sort-select">
+        <option value="recent">Most Recent</option>
+        <option value="name-asc">Name A–Z</option>
+        <option value="name-desc">Name Z–A</option>
+        <option value="price-asc">Price Low–High</option>
+        <option value="price-desc">Price High–Low</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="product-list" class="product-list">
+    <div class="empty-state">
+      <p>No prices captured yet.</p>
+      <p class="hint">Browse or search on <strong>safeway.com</strong> to start capturing prices.</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
